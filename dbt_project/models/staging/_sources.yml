@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw_insurance
+    database: INSURANCE_DB
+    schema: RAW
+    description: "Raw insurance tables populated by Snowpipe / COPY INTO from Azure Blob Storage"
+    tables:
+      - name: brokers_raw
+        identifier: BROKERS_RAW
+        description: "Independent insurance broker master records"
+      - name: policyholders_raw
+        identifier: POLICYHOLDERS_RAW
+        description: "Policyholder demographic and PII records (email, phone, IBAN)"
+      - name: policies_raw
+        identifier: POLICIES_RAW
+        description: "Unit-linked pension, savings, and life protection policies"
+      - name: claims_raw
+        identifier: CLAIMS_RAW
+        description: "Policy claim events and settlement statuses"

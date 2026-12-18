@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_brokers
+    description: "Cleaned and deduplicated independent broker records"
+    columns:
+      - name: broker_id
+        tests: [unique, not_null]
+      - name: country_code
+        tests:
+          - accepted_values:
+              values: ['IE', 'DE']
+
+  - name: stg_policyholders
+    description: "Latest deduplicated policyholder records from RAW"
+    columns:
+      - name: policyholder_id
+        tests: [unique, not_null]
+      - name: risk_tier
+        tests:
+          - accepted_values:
+              values: ['LOW', 'STANDARD', 'ELEVATED']
+
+  - name: stg_policies
+    description: "Cleaned policy contracts with typed amounts and dates"
+    columns:
+      - name: policy_id
+        tests: [unique, not_null]
+      - name: policyholder_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_policyholders')
+              field: policyholder_id
+      - name: broker_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_brokers')
+              field: broker_id
+
+  - name: stg_claims
+    description: "Cleaned and deduplicated claims records"
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: policy_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_policies')
+              field: policy_id
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'PAID', 'REJECTED']

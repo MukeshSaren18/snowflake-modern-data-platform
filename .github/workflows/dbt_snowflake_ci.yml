@@ -1,0 +1,55 @@
+name: dbt Snowflake PR CI (Zero-Copy Clone)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dbt_project/**'
+      - 'sql/**'
+  workflow_dispatch:
+
+env:
+  SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+  SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+  SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+  DBT_CI_SCHEMA: ANALYTICS_PR_${{ github.event.pull_request.number || github.run_number }}
+
+jobs:
+  dbt_build_pr:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SNOWFLAKE_ACCOUNT != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dbt-snowflake
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-snowflake==1.8.4
+
+      - name: Configure dbt profile
+        run: |
+          mkdir -p ~/.dbt
+          cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
+
+      - name: Install dbt packages
+        working-directory: dbt_project
+        run: dbt deps --target ci
+
+      - name: Zero-copy clone ANALYTICS into PR schema
+        working-directory: dbt_project
+        run: dbt run-operation clone_analytics_to_ci --target ci --args "{\"target_schema\": \"${DBT_CI_SCHEMA}\"}"
+
+      - name: Run dbt build (models, SCD2 snapshots, and tests)
+        working-directory: dbt_project
+        run: dbt build --target ci
+
+      - name: Clean up temporary PR schema
+        if: always()
+        working-directory: dbt_project
+        run: dbt run-operation drop_ci_schema --target ci --args "{\"target_schema\": \"${DBT_CI_SCHEMA}\"}"

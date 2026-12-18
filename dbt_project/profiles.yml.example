@@ -1,0 +1,39 @@
+# Copy to ~/.dbt/profiles.yml (or set env vars in GitHub Actions)
+snowflake_insurance_platform:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: INS_TRANSFORMER
+      database: INSURANCE_DB
+      warehouse: INS_TRANSFORM_WH
+      schema: DEV_ANALYTICS
+      threads: 4
+      client_session_keep_alive: false
+
+    ci:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: INS_TRANSFORMER
+      database: INSURANCE_DB
+      warehouse: INS_TRANSFORM_WH
+      schema: "{{ env_var('DBT_CI_SCHEMA', 'ANALYTICS_CI') }}"
+      threads: 4
+      client_session_keep_alive: false
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: INS_TRANSFORMER
+      database: INSURANCE_DB
+      warehouse: INS_TRANSFORM_WH
+      schema: ANALYTICS
+      threads: 4
+      client_session_keep_alive: false

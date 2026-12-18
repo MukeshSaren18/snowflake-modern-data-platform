@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_policyholders
+    description: "SCD Type 2 policyholder dimension with Dynamic Data Masking on email, phone, and IBAN"
+    columns:
+      - name: policyholder_sk
+        tests: [unique, not_null]
+      - name: policyholder_id
+        tests: [not_null]
+      - name: is_current
+        tests: [not_null]
+
+  - name: dim_brokers
+    description: "Independent broker dimension across Ireland and Germany"
+    columns:
+      - name: broker_id
+        tests: [unique, not_null]
+
+  - name: dim_policies
+    description: "Insurance policy contract dimension"
+    columns:
+      - name: policy_id
+        tests: [unique, not_null]
+      - name: sum_assured
+        tests: [not_null]
+
+  - name: fct_claims
+    description: "Incremental claims fact table clustered by claim_date and claim_status"
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: policy_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_policies')
+              field: policy_id
+      - name: claim_amount
+        tests: [not_null]
+
+  - name: mart_broker_claims_summary
+    description: "BI-ready data mart for broker premium and claims ratio reporting (Power BI)"
+    columns:
+      - name: broker_id
+        tests: [not_null]

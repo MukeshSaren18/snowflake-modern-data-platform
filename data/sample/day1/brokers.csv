@@ -1,0 +1,13 @@
+broker_id,broker_name,region,country_code,commission_rate,active_flag,updated_at
+BRK-0001,Dublin Independent Financial Partners 1,Dublin,IE,0.0506,Y,2026-11-01T08:00:00Z
+BRK-0002,Cork Independent Financial Partners 2,Cork,IE,0.026,Y,2026-11-01T08:00:00Z
+BRK-0003,Galway Independent Financial Partners 3,Galway,IE,0.036,Y,2026-11-01T08:00:00Z
+BRK-0004,Limerick Independent Financial Partners 4,Limerick,IE,0.0339,Y,2026-11-01T08:00:00Z
+BRK-0005,Frankfurt Independent Financial Partners 5,Frankfurt,DE,0.0545,Y,2026-11-01T08:00:00Z
+BRK-0006,Munich Independent Financial Partners 6,Munich,DE,0.0521,Y,2026-11-01T08:00:00Z
+BRK-0007,Cologne Independent Financial Partners 7,Cologne,DE,0.0607,Y,2026-11-01T08:00:00Z
+BRK-0008,Hamburg Independent Financial Partners 8,Hamburg,DE,0.0285,Y,2026-11-01T08:00:00Z
+BRK-0009,Dublin Independent Financial Partners 9,Dublin,IE,0.0419,Y,2026-11-01T08:00:00Z
+BRK-0010,Cork Independent Financial Partners 10,Cork,IE,0.0262,Y,2026-11-01T08:00:00Z
+BRK-0011,Galway Independent Financial Partners 11,Galway,IE,0.0337,Y,2026-11-01T08:00:00Z
+BRK-0012,Limerick Independent Financial Partners 12,Limerick,IE,0.0452,Y,2026-11-01T08:00:00Z
